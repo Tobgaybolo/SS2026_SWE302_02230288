@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard — CST SMS</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">CST Student Management System<small>Student ID: <%= student.studentId %></small></div>
+    <a href="/logout">Log out</a>
+  </header>
+  <main>
+
+    <div class="card">
+      <h2>Status</h2>
+      <p>Tuition Payment Verified:
+        <span class="status-pill <%= student.paymentVerified ? 'status-yes' : 'status-no' %>">
+          <%= student.paymentVerified ? 'Yes' : 'No' %>
+        </span>
+      </p>
+      <p>Drug Testing Report Verified:
+        <span class="status-pill <%= student.drugTestVerified ? 'status-yes' : 'status-no' %>">
+          <%= student.drugTestVerified ? 'Yes' : 'No' %>
+        </span>
+      </p>
+      <p>Registration Period Open:
+        <span class="status-pill <%= registrationPeriodOpen ? 'status-yes' : 'status-no' %>">
+          <%= registrationPeriodOpen ? 'Yes' : 'No' %>
+        </span>
+      </p>
+      <p>Registered Modules: <%= student.registeredModules.length ? student.registeredModules.join(', ') : 'None' %></p>
+      <p><a href="/results">View Semester Results &rarr;</a></p>
+    </div>
+
+    <div class="card">
+      <h2>Tuition Payment Upload</h2>
+
+      <% if (paymentMessage) { %>
+        <div class="<%= paymentMessage.status === 'verified' ? 'alert-success' : 'alert-warn' %>">
+          <%= paymentMessage.message %>
+          <% if (paymentMessage.errors && paymentMessage.errors.length) { %>
+            <ul style="margin:6px 0 0; padding-left: 18px;">
+              <% paymentMessage.errors.forEach(function(e) { %><li><%= e %></li><% }) %>
+            </ul>
+          <% } %>
+        </div>
+      <% } %>
+
+      <form method="POST" action="/payment/upload" enctype="multipart/form-data">
+        <label for="screenshot">Payment Screenshot (JPG, JPEG, or PNG)</label>
+        <input type="file" id="screenshot" name="screenshot" />
+
+        <label for="transactionNumber">Transaction Number</label>
+        <input type="text" id="transactionNumber" name="transactionNumber" placeholder="123-123456789" />
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="simulateCollegeVerification" name="simulateCollegeVerification" />
+          <label for="simulateCollegeVerification" style="margin:0;">Simulate college verification (for demo)</label>
+        </div>
+
+        <button type="submit">Submit Payment Proof</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Module Registration</h2>
+
+      <% if (registerMessage) { %>
+        <div class="<%= registerMessage === 'Registration Allowed' ? 'alert-success' : 'alert-warn' %>">
+          <%= registerMessage %>
+        </div>
+      <% } %>
+
+      <form method="POST" action="/register">
+        <label for="moduleCode">Module Code</label>
+        <input type="text" id="moduleCode" name="moduleCode" placeholder="e.g. SWE302" />
+        <button type="submit">Register Module</button>
+      </form>
+    </div>
+
+  </main>
+</body>
+</html>

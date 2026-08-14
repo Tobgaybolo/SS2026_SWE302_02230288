@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Semester Results — CST SMS</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">CST Student Management System<small>Semester Results</small></div>
+    <a href="/dashboard">&larr; Back to Dashboard</a>
+  </header>
+  <main>
+    <div class="card">
+      <h2>Semester Results</h2>
+
+      <% if (!result.allowed) { %>
+        <div class="errors"><%= result.message %></div>
+      <% } else { %>
+        <table>
+          <thead>
+            <tr><th>Module Code</th><th>Module Title</th><th>Grade</th></tr>
+          </thead>
+          <tbody>
+            <% result.results.forEach(function(r) { %>
+              <tr><td><%= r.moduleCode %></td><td><%= r.moduleTitle %></td><td><%= r.grade %></td></tr>
+            <% }) %>
+          </tbody>
+        </table>
+        <button onclick="window.print()">Download / Print as PDF</button>
+      <% } %>
+    </div>
+  </main>
+</body>
+</html>
